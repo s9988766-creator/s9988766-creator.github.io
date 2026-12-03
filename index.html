@@ -259,6 +259,22 @@ footer {
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
 }
 
+/* ---------- peek window ---------- */
+.peek {
+  width: min(960px, calc(100vw - 32px)); height: min(860px, calc(100dvh - 48px));
+  max-width: none; max-height: none; padding: 0; overflow: hidden;
+  background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(51, 50, 77, 0.3);
+}
+.peek[open] { display: flex; flex-direction: column; }
+.peek::backdrop { background: rgba(51, 50, 77, 0.55); }
+.peek-bar { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--line); }
+.peek-bar span { margin-right: auto; font-weight: 600; font-size: 0.9rem; }
+.peek iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+@media (max-width: 640px) {
+  .peek { width: 100vw; height: 100dvh; border-radius: 0; }
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
   .page { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
@@ -481,11 +497,11 @@ footer {
     <section id="course-projects">
       <h2 class="sec-label">course projects</h2>
       <div class="box">
-        <h4><a class="ptitle" href="https://s9988766-creator.github.io/CourseProject-combinatorial-calculator/" target="_blank" rel="noopener">Combinatorial Calculator</a></h4>
+        <h4><a class="ptitle" id="peek-calculator" data-peek="Combinatorial Calculator" href="https://s9988766-creator.github.io/CourseProject-combinatorial-calculator/" target="_blank" rel="noopener">Combinatorial Calculator</a></h4>
         <p class="zh-title" style="font-family:'Noto Sans TC',var(--font-body)">組合計算機：離散數學-課程專題</p>
         <p>A browser-based calculator for permutations and combinations, special sequences (Catalan, Fibonacci, Lucas, harmonic), Eulerian and Stirling numbers, and all eight ways to distribute <i>m</i> objects into <i>n</i> containers. Exact BigInt arithmetic, no server needed.</p>
         <div class="pub-foot">
-          <a class="plink" href="https://s9988766-creator.github.io/CourseProject-combinatorial-calculator/" target="_blank" rel="noopener">demo</a>
+          <a class="plink" data-peek="Combinatorial Calculator" href="https://s9988766-creator.github.io/CourseProject-combinatorial-calculator/" target="_blank" rel="noopener">demo</a>
           <a class="plink" href="https://github.com/s9988766-creator/CourseProject-combinatorial-calculator" target="_blank" rel="noopener">code</a>
         </div>
       </div>
@@ -510,7 +526,45 @@ footer {
   </main>
 </div>
 
+<dialog class="peek" id="peek" aria-labelledby="peek-title">
+  <div class="peek-bar">
+    <span id="peek-title"></span>
+    <a class="plink" id="peek-full" target="_blank" rel="noopener">open full page</a>
+    <button class="copy-btn" id="peek-close" type="button" autofocus>close ✕</button>
+  </div>
+  <iframe id="peek-frame" title="Project preview"></iframe>
+</dialog>
+
 <script>
+/* Peek window: links with data-peek open on top of this page. Modified clicks still open a new tab. */
+(function () {
+  var dlg = document.getElementById('peek');
+  if (!dlg.showModal) return;
+  var frame = document.getElementById('peek-frame');
+  function open(link) {
+    document.getElementById('peek-title').textContent = link.getAttribute('data-peek');
+    document.getElementById('peek-full').href = link.href;
+    frame.src = link.href;
+    dlg.showModal();
+    document.documentElement.style.overflow = 'hidden';
+  }
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a[data-peek]');
+    if (!link || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    open(link);
+  });
+  document.getElementById('peek-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', function () {
+    frame.removeAttribute('src');
+    document.documentElement.style.overflow = '';
+    if (location.hash.indexOf('#peek-') === 0) history.replaceState(null, '', location.pathname + location.search);
+  });
+  var target = location.hash.indexOf('#peek-') === 0 && document.getElementById(location.hash.slice(1));
+  if (target) open(target);
+})();
+
 (function () {
   var copy = document.getElementById('copy-email');
   copy.addEventListener('click', function () {

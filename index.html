@@ -259,6 +259,16 @@ footer {
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
 }
 
+/* ---------- course projects ---------- */
+.proj + .proj { margin-top: 1.1rem; }
+.proj ul { margin: 0.45rem 0 0; padding-left: 1.1rem; color: var(--fg-dim); font-size: 0.9rem; }
+.proj li + li { margin-top: 0.25rem; }
+.proj li b { color: var(--fg); font-weight: 600; }
+.proj-course { margin: 0 0 0.7rem; }
+.box + .proj-course { margin-top: 1.8rem; }
+.proj-course h3 { margin: 0; font-size: var(--step-0); font-weight: 600; }
+.proj-course p { margin: 0.1rem 0 0; font-size: 0.85rem; color: var(--accent); }
+
 /* ---------- peek window ---------- */
 .peek {
   width: min(960px, calc(100vw - 32px)); height: min(860px, calc(100dvh - 48px));
@@ -466,15 +476,7 @@ footer {
           </ul>
         </div>
         <div class="tl">
-          <div class="tl-head"><h4>Course Project: Mammography Mass Classification</h4><span class="when">Feb – Jun 2026</span></div>
-          <p class="org">NYCU Institute of Technology Management · Machine Learning Algorithms and Applications · Prof. Shin-Jye Lee</p>
-          <ul>
-            <li>Nine-person team project comparing hand-crafted shape and texture features with KNN against transfer-learned CNNs for benign vs. malignant breast masses on CBIS-DDSM.</li>
-            <li>For KNN, feature engineering, SMOTE and a lowered decision threshold raised malignant recall from 59.5% to 83.8%.</li>
-            <li>For CNNs under a patient-level split, cropping the original mammogram around the lesion bounding box worked best (ResNet18, test AUC 0.77); radiology-specific RadImageNet pretraining did not beat ImageNet. <a href="https://github.com/s9988766-creator/CourseProject-ml-mammography" target="_blank" rel="noopener">[code]</a></li>
-          </ul>
-        </div>
-        <div class="tl pink">
+          <div class="tl pink">
           <div class="tl-head"><h4>Undergraduate Research: Lesion-Preserving Brain MRI Normalization with Flow Matching</h4><span class="when">Sep 2025 – Jun 2026</span></div>
           <p class="org">NYCU Biomedical Engineering · Prof. Ming-Chang Chiang</p>
           <p class="zh-title">基於流匹配模型之個人化病灶保留結構性腦影像正規化方法</p>
@@ -496,7 +498,46 @@ footer {
 
     <section id="course-projects">
       <h2 class="sec-label">course projects</h2>
-      <div class="box">
+      <div class="proj-course">
+        <h3>Machine Learning Algorithms and Applications</h3>
+        <p>NYCU Institute of Technology Management · Prof. Shin-Jye Lee · Feb – Jun 2026</p>
+      </div>
+      <div class="box proj">
+        <h4>Mammography Mass Classification</h4>
+        <p class="zh-title" style="font-family:'Noto Sans TC',var(--font-body)">乳房攝影腫塊良惡性分類：機器學習-期末專題（九人團隊）</p>
+        <ul>
+          <li>Nine-person team project comparing hand-crafted shape and texture features with KNN against transfer-learned CNNs for benign vs. malignant breast masses on CBIS-DDSM.</li>
+          <li>For KNN, feature engineering, SMOTE and a lowered decision threshold raised malignant recall from 59.5% to 83.8%.</li>
+          <li>For CNNs under a patient-level split, cropping the original mammogram around the lesion bounding box worked best (ResNet18, test AUC 0.77); radiology-specific RadImageNet pretraining did not beat ImageNet.</li>
+        </ul>
+        <div class="pub-foot">
+          <a class="plink" href="https://github.com/s9988766-creator/CourseProject-ml-mammography" target="_blank" rel="noopener">code</a>
+        </div>
+      </div>
+      <div class="box proj">
+        <h4>From Raw Tables to a Trained Fuzzy Model</h4>
+        <p class="zh-title" style="font-family:'Noto Sans TC',var(--font-body)">資料前處理到模糊推論模型：機器學習-作業一至四（個人）</p>
+        <p>Four linked individual assignments on two tabular datasets, diamond pricing (regression) and company bankruptcy (classification), each building on the previous one.</p>
+        <ul>
+          <li><b>Preprocessing:</b> missing-value imputation, feature selection and class balancing.</li>
+          <li><b>Clustering:</b> compared K-Means, Fuzzy C-Means and three hierarchical linkages; implemented Fuzzy C-Means from scratch.</li>
+          <li><b>Inference:</b> built a two-rule Sugeno ANFIS in NumPy, with membership functions initialised by clustering and consequents solved by least squares.</li>
+          <li><b>Optimisation:</b> derived the gradients by hand, wrote the Adam optimiser, and compared Jang's hybrid learning with joint gradient training.</li>
+        </ul>
+      </div>
+      <div class="box proj">
+        <h4><a class="ptitle" href="https://colab.research.google.com/drive/1HQZCQDjtv5g_ldaUZQ0z-Zz_UIl_UQJc?usp=sharing" target="_blank" rel="noopener">Enigma Machine and Ciphertext-only Attack</a></h4>
+        <p class="zh-title" style="font-family:'Noto Sans TC',var(--font-body)">恩尼格瑪機模擬與純密文破解：機器學習-作業五（個人）</p>
+        <p>An Enigma I simulator (five rotors, reflectors B and C, plugboard, double-stepping) with an interactive interface. The attack needs no known plaintext: it searches rotor order and start position by English quadgram likelihood, then hill-climbs the plugboard pairs. Ring settings and reflector are assumed known, and long ciphertexts work much better than short ones.</p>
+        <div class="pub-foot">
+          <a class="plink" href="https://colab.research.google.com/drive/1HQZCQDjtv5g_ldaUZQ0z-Zz_UIl_UQJc?usp=sharing" target="_blank" rel="noopener">colab</a>
+          <a class="plink" href="https://github.com/s9988766-creator/CourseProject-enigma" target="_blank" rel="noopener">code</a>
+        </div>
+      </div>
+      <div class="proj-course">
+        <h3>Discrete Mathematics</h3>
+      </div>
+      <div class="box proj">
         <h4><a class="ptitle" id="peek-calculator" data-peek="Combinatorial Calculator" href="https://s9988766-creator.github.io/CourseProject-combinatorial-calculator/" target="_blank" rel="noopener">Combinatorial Calculator</a></h4>
         <p class="zh-title" style="font-family:'Noto Sans TC',var(--font-body)">組合計算機：離散數學-課程專題</p>
         <p>A browser-based calculator for permutations and combinations, special sequences (Catalan, Fibonacci, Lucas, harmonic), Eulerian and Stirling numbers, and all eight ways to distribute <i>m</i> objects into <i>n</i> containers. Exact BigInt arithmetic, no server needed.</p>
